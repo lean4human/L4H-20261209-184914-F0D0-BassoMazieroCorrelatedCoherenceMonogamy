@@ -24,6 +24,30 @@
           "value": "该猜想询问，在任意三方纯态中，跨 $A|BC$ 的 $\\ell_1$ 范数关联相干性是否总能上界 $A$ 分别与 $B$、$C$ 的两项关联相干性之和。"
         }
       },
+      "review": {
+        "boundary_cases": "A local dimension of one and vanishing amplitudes are permitted. The inequality allows equality, and the full-set partial trace gives the original rank-one density matrix.",
+        "correspondence": {
+          "conclusion": "The ℓ₁ correlated coherence across A|BC is at least the sum of the A|B and A|C values. Its expanded form is 0 ≤ monogamyGap.",
+          "correspondence": "Label A, B, C by 0, 1, 2. The seven subsets in monogamyGap give the full system, the three singletons and the three pairs with the signs of Eq. (33).",
+          "definitions": "Definition 1, Eqs. (2)–(5), and Eq. (33) give the block correlated coherence, partial traces, off-diagonal modulus sum, and expanded monogamy difference.",
+          "hypotheses": "Each local dimension is a positive integer. All coordinates use the induced product bases, and the sum of squared moduli of the complex amplitudes is one.",
+          "reviewer": "site-review-5nFV9Gw62WsdyfQWZohJRgay36DY0uJ6ZJVXJlr7Iws",
+          "scope": "The source asks about all tripartite pure states. Eqs. (22)–(24) are hypotheses of the restricted theorem. Eq. (41) is a separate weaker bound established in the paper.",
+          "source_statement": "The conjecture immediately before Eq. (41) in §III.A, page 6 of arXiv:2006.14037v2, asserts ℓ₁ correlated-coherence monogamy for any tripartite pure state."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib and defines its partial trace, coherence and gap directly. The paper’s definitions and Eq. (33) suffice for the statement correspondence.",
+        "domains": "The three local Hilbert spaces are finite dimensional with positive dimensions. The complex coordinate function gives a pure state in a chosen orthonormal product basis.",
+        "evidence": {
+          "audit_sha256": "2ae2222689fda8220aa562538375d77323ee0d9c4a387183dbd8bc93f006c88f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "160ebec9445fac4a34ceff7ca77c9a680a1df687050311a40ba224cc2996098e"
+        },
+        "nonvacuity": "For every positive dimension tuple, the amplitude concentrated at the tuple of zero basis indices has sum of squared moduli one and gives zero monogamy gap.",
+        "preparer": "site-publication-a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
+        "reviewer": "site-review-5nFV9Gw62WsdyfQWZohJRgay36DY0uJ6ZJVXJlr7Iws",
+        "source_sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81",
+        "target_digest": "21a6859bb93b18d4f07f74a92c752d5e78f663311bb060f0dd4689e033f19891"
+      },
       "source": {
         "authors": [
           "Marcos L. W. Basso",
@@ -35,7 +59,7 @@
         "revision": "a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
         "sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "21a6859bb93b18d4f07f74a92c752d5e78f663311bb060f0dd4689e033f19891"
     }
   }

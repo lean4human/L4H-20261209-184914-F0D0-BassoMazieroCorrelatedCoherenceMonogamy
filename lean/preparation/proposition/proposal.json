@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A,B,C$ be finite-dimensional quantum systems of positive local dimensions. Choose an orthonormal basis in each system and use the induced product bases.",
+      "id": "local-dimensions",
+      "lean_fragment": "∀ (d : Fin 3 → ℕ), (∀ i, 0 < d i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The three local dimensions are arbitrary positive integers. The state is pure with $\\langle\\psi,\\psi\\rangle=1$. All density matrices are expressed using the chosen local bases. The conjecture allows arbitrary phases in the amplitudes of $\\psi$.",
+      "id": "pure-state",
+      "lean_fragment": "∀ ψ : ((i : Fin 3) → Fin (d i)) → ℂ,\n      ∑ x, Complex.normSq (ψ x) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a unit vector $\\psi\\in H_A\\otimes H_B\\otimes H_C$, let $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$ and let $\\rho_S$ be its partial trace onto $S\\subseteq\\{A,B,C\\}$.",
+      "id": "partial-traces",
+      "lean_fragment": "noncomputable def BassoMaziero.reducedState {d : Fin 3 → ℕ} (S : Finset (Fin 3))\n    (ψ : ((i : Fin 3) → Fin (d i)) → ℂ) :\n    Matrix ((i : S) → Fin (d i.val)) ((i : S) → Fin (d i.val)) ℂ :=\n  let join := (Equiv.piEquivPiSubtypeProd (· ∈ S) (fun i => Fin (d i))).symm\n  fun x y => ∑ z : (i : {i : Fin 3 // i ∉ S}) → Fin (d i.val),\n    ψ (join (x, z)) * star (ψ (join (y, z)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $C_{\\ell_1}(\\sigma)=\\sum_{i\\ne j}|\\sigma_{ij}|$ in the relevant product basis.",
+      "id": "l1-coherence",
+      "lean_fragment": "noncomputable def BassoMaziero.l1Coherence {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) : ℝ := ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For two disjoint blocks $X,Y$, define $C^c_{\\ell_1}(\\rho_{X|Y})=C_{\\ell_1}(\\rho_{XY})-C_{\\ell_1}(\\rho_X)-C_{\\ell_1}(\\rho_Y)$.",
+      "id": "correlated-coherence",
+      "lean_fragment": "noncomputable def BassoMaziero.monogamyGap {d : Fin 3 → ℕ}\n    (ψ : ((i : Fin 3) → Fin (d i)) → ℂ) : ℝ :=\n  BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) Finset.univ ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0} ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {1} ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {2} ψ) -\n    (BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0, 1} ψ) +\n      BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0, 2} ψ) +\n      BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {1, 2} ψ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such pure state satisfy\n$$\nC^c_{\\ell_1}(\\rho_{A|BC})\\ge C^c_{\\ell_1}(\\rho_{AB})+C^c_{\\ell_1}(\\rho_{AC})?\n$$\nHere $C^c_{\\ell_1}(\\rho_{AB})$ and $C^c_{\\ell_1}(\\rho_{AC})$ use the bipartitions $A|B$ and $A|C$. Equivalently, the conjecture is that the difference in Eq. (33) is always nonnegative,\n$$\n0\\le C_{\\ell_1}(\\rho_{ABC})+C_{\\ell_1}(\\rho_A)+C_{\\ell_1}(\\rho_B)+C_{\\ell_1}(\\rho_C)-\\bigl(C_{\\ell_1}(\\rho_{AB})+C_{\\ell_1}(\\rho_{AC})+C_{\\ell_1}(\\rho_{BC})\\bigr).\n$$",
+      "id": "monogamy-conclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (d : Fin 3 → ℕ), (∀ i, 0 < d i) →\n    ∀ ψ : ((i : Fin 3) → Fin (d i)) → ℂ,\n      ∑ x, Complex.normSq (ψ x) = 1 → 0 ≤ BassoMaziero.monogamyGap (d := d) ψ",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the authors’ monogamy conjecture as the nonnegativity of Eq. (33) in arbitrary positive finite local dimensions.",
+      "credit": "Marcos L. W. Basso and Jonas Maziero state the conjecture in arXiv:2006.14037v2, §III.A, page 6, immediately before Eq. (41). TrureTuring gives the later three-qubit refutation.",
+      "motivation": "The paper asks how much basis-dependent coherence can be shared between one party and the other parties of a pure state.",
+      "statement": "Let $A,B,C$ be finite-dimensional quantum systems of positive local dimensions. Choose an orthonormal basis in each system and use the induced product bases. For a unit vector $\\psi\\in H_A\\otimes H_B\\otimes H_C$, let $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$ and let $\\rho_S$ be its partial trace onto $S\\subseteq\\{A,B,C\\}$. Write $C_{\\ell_1}(\\sigma)=\\sum_{i\\ne j}|\\sigma_{ij}|$ in the relevant product basis. For two disjoint blocks $X,Y$, define $C^c_{\\ell_1}(\\rho_{X|Y})=C_{\\ell_1}(\\rho_{XY})-C_{\\ell_1}(\\rho_X)-C_{\\ell_1}(\\rho_Y)$.\n\nDoes every such pure state satisfy\n$$\nC^c_{\\ell_1}(\\rho_{A|BC})\\ge C^c_{\\ell_1}(\\rho_{AB})+C^c_{\\ell_1}(\\rho_{AC})?\n$$\nHere $C^c_{\\ell_1}(\\rho_{AB})$ and $C^c_{\\ell_1}(\\rho_{AC})$ use the bipartitions $A|B$ and $A|C$. Equivalently, the conjecture is that the difference in Eq. (33) is always nonnegative,\n$$\n0\\le C_{\\ell_1}(\\rho_{ABC})+C_{\\ell_1}(\\rho_A)+C_{\\ell_1}(\\rho_B)+C_{\\ell_1}(\\rho_C)-\\bigl(C_{\\ell_1}(\\rho_{AB})+C_{\\ell_1}(\\rho_{AC})+C_{\\ell_1}(\\rho_{BC})\\bigr).\n$$",
+      "title": "Basso–Maziero’s monogamy conjecture for ℓ₁-norm correlated coherence"
+    },
+    "zh": {
+      "contribution": "Lean 目标把原猜想表述为式 (33) 的差值对任意正有限局部维数和单位纯态恒为非负。",
+      "credit": "Marcos L. W. Basso 与 Jonas Maziero 在 arXiv:2006.14037v2 第 III.A 节第 6 页式 (41) 前提出该猜想。TrureTuring 后来给出三量子比特情形的形式化否证。",
+      "motivation": "论文用单配性不等式考察依赖于基的关联相干性在三方纯态中如何分布。",
+      "statement": "设 $A,B,C$ 是局部维数为正的有限维量子系统。为每个系统选定一组正交归一基，并使用它们诱导的乘积基。给定单位向量 $\\psi\\in H_A\\otimes H_B\\otimes H_C$，令 $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$，并以 $\\rho_S$ 表示对 $S\\subseteq\\{A,B,C\\}$ 之外的系统取偏迹所得的约化态。在相应的乘积基下，记 $C_{\\ell_1}(\\sigma)=\\sum_{i\\ne j}|\\sigma_{ij}|$。对两个互不相交的系统块 $X,Y$，定义 $C^c_{\\ell_1}(\\rho_{X|Y})=C_{\\ell_1}(\\rho_{XY})-C_{\\ell_1}(\\rho_X)-C_{\\ell_1}(\\rho_Y)$。\n\n是否对每个这样的纯态都有\n$$\nC^c_{\\ell_1}(\\rho_{A|BC})\\ge C^c_{\\ell_1}(\\rho_{AB})+C^c_{\\ell_1}(\\rho_{AC})?\n$$\n其中 $C^c_{\\ell_1}(\\rho_{AB})$ 与 $C^c_{\\ell_1}(\\rho_{AC})$ 分别按 $A|B$ 与 $A|C$ 二分计算。等价地，该猜想断言式 (33) 的差值恒为非负，即\n$$\n0\\le C_{\\ell_1}(\\rho_{ABC})+C_{\\ell_1}(\\rho_A)+C_{\\ell_1}(\\rho_B)+C_{\\ell_1}(\\rho_C)-\\bigl(C_{\\ell_1}(\\rho_{AB})+C_{\\ell_1}(\\rho_{AC})+C_{\\ell_1}(\\rho_{BC})\\bigr).\n$$",
+      "title": "Basso–Maziero 的 ℓ₁ 范数关联相干性单配性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-184914-F0D0-BassoMazieroCorrelatedCoherenceMonogamy",
+  "review_scope": {
+    "boundary_cases": "A local dimension of one and vanishing amplitudes are permitted. The inequality allows equality, and the full-set partial trace gives the original rank-one density matrix.",
+    "correspondence": {
+      "conclusion": "The ℓ₁ correlated coherence across A|BC is at least the sum of the A|B and A|C values. Its expanded form is 0 ≤ monogamyGap.",
+      "correspondence": "Label A, B, C by 0, 1, 2. The seven subsets in monogamyGap give the full system, the three singletons and the three pairs with the signs of Eq. (33).",
+      "definitions": "Definition 1, Eqs. (2)–(5), and Eq. (33) give the block correlated coherence, partial traces, off-diagonal modulus sum, and expanded monogamy difference.",
+      "hypotheses": "Each local dimension is a positive integer. All coordinates use the induced product bases, and the sum of squared moduli of the complex amplitudes is one.",
+      "reviewer": "site-review-5nFV9Gw62WsdyfQWZohJRgay36DY0uJ6ZJVXJlr7Iws",
+      "scope": "The source asks about all tripartite pure states. Eqs. (22)–(24) are hypotheses of the restricted theorem. Eq. (41) is a separate weaker bound established in the paper.",
+      "source_statement": "The conjecture immediately before Eq. (41) in §III.A, page 6 of arXiv:2006.14037v2, asserts ℓ₁ correlated-coherence monogamy for any tripartite pure state."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib and defines its partial trace, coherence and gap directly. The paper’s definitions and Eq. (33) suffice for the statement correspondence.",
+    "domains": "The three local Hilbert spaces are finite dimensional with positive dimensions. The complex coordinate function gives a pure state in a chosen orthonormal product basis.",
+    "nonvacuity": "For every positive dimension tuple, the amplitude concentrated at the tuple of zero basis indices has sum of squared moduli one and gives zero monogamy gap.",
+    "preparer": "site-publication-a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
+    "reviewer": "site-review-5nFV9Gw62WsdyfQWZohJRgay36DY0uJ6ZJVXJlr7Iws",
+    "source_sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81",
+    "target_digest": "21a6859bb93b18d4f07f74a92c752d5e78f663311bb060f0dd4689e033f19891"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Marcos L. W. Basso",
+      "Jonas Maziero"
+    ],
+    "locator": "Section III.A, p. 6, the conjecture in the paragraph following Eqs. (36)–(40), immediately before Eq. (41), ending with “holds for any tripartite pure quantum state.” The monogamy difference is Eq. (33), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Basso and Maziero prove the inequality under the partial-trace equalities (22)–(24) in Theorem 3 together with Eq. (33). On p. 6 they establish it for several families of pure states and state the unrestricted pure-state conjecture.",
+    "revision": "a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
+    "sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81"
+  },
+  "source_digest": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81",
+  "sources": {
+    "README.md": {
+      "sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The sum of the moduli of the off-diagonal entries in the chosen basis. -/\nnoncomputable def BassoMaziero.l1Coherence {n : Type*} [Fintype n] [DecidableEq n]\n    (ρ : Matrix n n ℂ) : ℝ := ∑ i, ∑ j, if i = j then 0 else ‖ρ i j‖\n\n/-- The partial trace of the pure state over the parties outside `S`. -/\nnoncomputable def BassoMaziero.reducedState {d : Fin 3 → ℕ} (S : Finset (Fin 3))\n    (ψ : ((i : Fin 3) → Fin (d i)) → ℂ) :\n    Matrix ((i : S) → Fin (d i.val)) ((i : S) → Fin (d i.val)) ℂ :=\n  let join := (Equiv.piEquivPiSubtypeProd (· ∈ S) (fun i => Fin (d i))).symm\n  fun x y => ∑ z : (i : {i : Fin 3 // i ∉ S}) → Fin (d i.val),\n    ψ (join (x, z)) * star (ψ (join (y, z)))\n\n/-- The monogamy difference in Eq. (33), with parties indexed by `0`, `1`, and `2`. -/\nnoncomputable def BassoMaziero.monogamyGap {d : Fin 3 → ℕ}\n    (ψ : ((i : Fin 3) → Fin (d i)) → ℂ) : ℝ :=\n  BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) Finset.univ ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0} ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {1} ψ) +\n    BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {2} ψ) -\n    (BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0, 1} ψ) +\n      BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {0, 2} ψ) +\n      BassoMaziero.l1Coherence (BassoMaziero.reducedState (d := d) {1, 2} ψ))\n\n/-- Basso–Maziero's conjecture for all finite-dimensional tripartite pure states. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : Fin 3 → ℕ), (∀ i, 0 < d i) →\n    ∀ ψ : ((i : Fin 3) → Fin (d i)) → ℂ,\n      ∑ x, Complex.normSq (ψ x) = 1 → 0 ≤ BassoMaziero.monogamyGap (d := d) ψ\n",
+    "state": "preparing",
+    "target_digest": "21a6859bb93b18d4f07f74a92c752d5e78f663311bb060f0dd4689e033f19891"
+  },
+  "target_id": "proposition"
+}

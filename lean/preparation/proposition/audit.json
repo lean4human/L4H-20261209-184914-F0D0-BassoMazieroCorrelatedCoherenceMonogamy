@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Local dimension one is included for every party. Dimension zero is excluded by the premise, and no upper bound is imposed on any dimension.",
+      "clause": "local-dimensions",
+      "conclusion": "For every tuple of positive dimensions, the target asserts the same nonnegative gap for each normalized amplitude vector of that shape.",
+      "definitions": "The index of each party ranges over Fin (d i). Dependent tuples represent the chosen orthonormal product basis of all three systems.",
+      "dependencies": "The local basis enumeration comes from §II at Eq. (3) and the basis convention used in Theorem 2. The Lean encoding uses Fin and dependent function types.",
+      "hypotheses": "The implication with premise ∀ i, 0 < d i imposes the positivity of each local dimension, with no equality requirement between dimensions.",
+      "nonvacuity": "Each positive dimension has a basis index zero, so the amplitude vector concentrated on the all-zero tuple is a normalized state.",
+      "quantifiers": "The three entries of d range independently over all positive finite dimensions, as in the local bases of §II and the conjecture on page 6.",
+      "scope_and_credit": "Basso and Maziero quantify over any tripartite pure state. Choosing arbitrary local orthonormal bases is represented by taking all coordinate arrays in those bases.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A basis vector with only one nonzero amplitude is admitted. Vectors with nontrivial complex or negative real amplitudes are also admitted when normalized.",
+      "clause": "pure-state",
+      "conclusion": "Each such vector supplies a pure state to the gap inequality. Every rank-one density operator has a normalized vector representative.",
+      "definitions": "Complex.normSq on each coordinate is its squared modulus. Summing these values computes the squared norm in the orthonormal product basis.",
+      "dependencies": "The source represents pure states by normalized amplitudes in §III.A. The Lean encoding uses complex norm squares in the basis specified in §II.",
+      "hypotheses": "The unit-vector condition is precisely the sum of squared moduli being one. Relative phases and zero amplitudes are allowed.",
+      "nonvacuity": "A product basis vector has squared norm one and is in the quantified state space for every admissible dimension tuple.",
+      "quantifiers": "The inner universal binder covers every complex amplitude function on the chosen finite product basis for each positive dimension tuple.",
+      "scope_and_credit": "The authors ask about every tripartite pure state on page 6. There is no phase or sparsity condition on the vector in that conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the full set the complement tuple is unique, giving the pure outer product. Singletons and pairs trace two parties and one party, respectively.",
+      "clause": "partial-traces",
+      "conclusion": "The resulting matrix has rows and columns indexed by the kept parties and gives exactly the marginal used by the coherence function.",
+      "definitions": "The inverse product equivalence joins a kept tuple with a traced tuple. Multiplying the first amplitude by the conjugate of the second gives a density entry.",
+      "dependencies": "The coordinate density expression in Eq. (3) and the complementary summation in Eq. (4) agree with the basis decomposition and complex conjugation in Lean.",
+      "hypotheses": "The target supplies normalized complex amplitudes. The same complement index z occurs in both matrix factors, as required by the partial trace.",
+      "nonvacuity": "For the normalized product basis vector, taking any required partial trace produces the corresponding product basis density matrix on the kept parties.",
+      "quantifiers": "The reducedState definition ranges over any subset S of the three parties and sums over every tuple of basis indices on its complement.",
+      "scope_and_credit": "The paper defines the marginals by partial trace in §II. The same coordinate summation for each kept block supplies all seven terms of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-dimensional basis has an empty off-diagonal index set and coherence zero. All diagonal matrices give zero by the same definition.",
+      "clause": "l1-coherence",
+      "conclusion": "The function returns the real sum of off-diagonal moduli used for each full or reduced density matrix in Eq. (33).",
+      "definitions": "The branch i = j contributes zero, and the other branch takes the complex modulus. This is the off-diagonal formula in Definition 2, Eq. (5).",
+      "dependencies": "This clause uses the finite sums and complex norm provided by Mathlib. The source identity with the off-diagonal sum is Eq. (5) in §II.",
+      "hypotheses": "The matrices passed to the definition are expressed in their induced product bases, as required for the basis-dependent quantity.",
+      "nonvacuity": "For a two-dimensional pure equal superposition, the two ordered off-diagonal entries each have modulus one half, so the sum is one.",
+      "quantifiers": "The two sums run over all ordered pairs of matrix indices, keeping each off-diagonal entry with its full multiplicity.",
+      "scope_and_credit": "The proposal uses the ordinary l₁-norm coherence of Definition 2 as the input to Basso and Maziero’s correlated coherence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-block definition applies when one block has dimension one. The seven-term expansion still holds with the corresponding coherences zero or repeated.",
+      "clause": "correlated-coherence",
+      "conclusion": "Subtracting the A|B and A|C terms from the A|BC term leaves the positive ABC and singleton terms and the negative pair terms of Eq. (33).",
+      "definitions": "By Definition 1, the A|BC term subtracts the individual coherences of A and BC from ordinary coherence of the full state.",
+      "dependencies": "Definition 1 and Eq. (33) determine the expansion implemented in monogamyGap using only reducedState and l1Coherence.",
+      "hypotheses": "The blocks are disjoint, with each marginal taken from the same global state using the chosen product bases.",
+      "nonvacuity": "The three two-block quantities are defined for every normalized vector. A product basis vector gives zero for each quantity and for their difference.",
+      "quantifiers": "The conjecture evaluates this two-block definition for A|BC, A|B, and A|C on the marginals of every state quantified by the target.",
+      "scope_and_credit": "The inline definition after Eq. (32) prints an extra superscript c on the full-state term. Definition 1 and Eqs. (33)–(34) give the two-block interpretation used here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes equality. The basis-vector state has gap zero, and the quantification includes unequal dimensions and dimension one.",
+      "clause": "monogamy-conclusion",
+      "conclusion": "The monogamy inequality is equivalent to 0 ≤ monogamyGap, with ABC and the three singletons added and all three pairs subtracted.",
+      "definitions": "The left side of the first displayed inequality is correlation across A and BC as a block. The right side is the sum across A|B and A|C.",
+      "dependencies": "The equivalence is the expansion in Eq. (33), driven by Definition 1. The Lean statement depends on the finite-coordinate definitions and Mathlib.",
+      "hypotheses": "The full target assumes positive dimensions and unit norm. The sufficient equalities in Eqs. (22)–(24) belong to Theorem 3 and are outside the conjecture’s hypotheses.",
+      "nonvacuity": "All positive finite dimension tuples admit normalized basis vectors. The three-qubit instance is one case of the same universal statement.",
+      "quantifiers": "The conjecture immediately before Eq. (41) says any tripartite pure quantum state. The target universally binds dimensions and normalized amplitudes.",
+      "scope_and_credit": "Basso and Maziero state the unrestricted pure-state conjecture on page 6. Theorem 3 and the examples provide restricted results, and TrureTuring supplies the later three-qubit refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "160ebec9445fac4a34ceff7ca77c9a680a1df687050311a40ba224cc2996098e",
+  "repository": "lean4human/L4H-20261209-184914-F0D0-BassoMazieroCorrelatedCoherenceMonogamy",
+  "reviewer_operation": "site-review-5nFV9Gw62WsdyfQWZohJRgay36DY0uJ6ZJVXJlr7Iws",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses cover the positive local dimensions and fixed local bases, the universal normalized complex pure-state binder, the full density matrix and its marginals, ℓ₁ coherence, block correlated coherence, and the nonnegative monogamy difference. Definition 1 and Eqs. (2)–(5) give the definitions, Eq. (33) gives the expanded gap, and the conjecture before Eq. (41) supplies the universal pure-state scope. The narrower Theorem 3 and the weaker bound in Eq. (41) have their own roles in the paper.",
+  "source_digest": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81",
+  "target_id": "proposition"
+}

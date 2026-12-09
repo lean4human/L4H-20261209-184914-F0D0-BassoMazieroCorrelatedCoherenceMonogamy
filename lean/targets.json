@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-184914-F0D0-BassoMazieroCorrelatedCoherenceMonogamy",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A,B,C$ be finite-dimensional quantum systems of positive local dimensions. Choose an orthonormal basis in each system and use the induced product bases. For a unit vector $\\psi\\in H_A\\otimes H_B\\otimes H_C$, let $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$ and let $\\rho_S$ be its partial trace onto $S\\subseteq\\{A,B,C\\}$. Write $C_{\\ell_1}(\\sigma)=\\sum_{i\\ne j}|\\sigma_{ij}|$ in the relevant product basis. For two disjoint blocks $X,Y$, define $C^c_{\\ell_1}(\\rho_{X|Y})=C_{\\ell_1}(\\rho_{XY})-C_{\\ell_1}(\\rho_X)-C_{\\ell_1}(\\rho_Y)$.\n\nDoes every such pure state satisfy\n$$\nC^c_{\\ell_1}(\\rho_{A|BC})\\ge C^c_{\\ell_1}(\\rho_{AB})+C^c_{\\ell_1}(\\rho_{AC})?\n$$\nHere $C^c_{\\ell_1}(\\rho_{AB})$ and $C^c_{\\ell_1}(\\rho_{AC})$ use the bipartitions $A|B$ and $A|C$. Equivalently, the conjecture is that the difference in Eq. (33) is always nonnegative,\n$$\n0\\le C_{\\ell_1}(\\rho_{ABC})+C_{\\ell_1}(\\rho_A)+C_{\\ell_1}(\\rho_B)+C_{\\ell_1}(\\rho_C)-\\bigl(C_{\\ell_1}(\\rho_{AB})+C_{\\ell_1}(\\rho_{AC})+C_{\\ell_1}(\\rho_{BC})\\bigr).\n$$",
+          "title": "Basso–Maziero’s monogamy conjecture for ℓ₁-norm correlated coherence",
+          "value": "This conjecture asks whether the $\\ell_1$-norm correlated coherence across $A|BC$ always bounds the sum of the two pairwise quantities involving $A$ in a pure state."
+        },
+        "zh": {
+          "statement": "设 $A,B,C$ 是局部维数为正的有限维量子系统。为每个系统选定一组正交归一基，并使用它们诱导的乘积基。给定单位向量 $\\psi\\in H_A\\otimes H_B\\otimes H_C$，令 $\\rho_{ABC}=|\\psi\\rangle\\langle\\psi|$，并以 $\\rho_S$ 表示对 $S\\subseteq\\{A,B,C\\}$ 之外的系统取偏迹所得的约化态。在相应的乘积基下，记 $C_{\\ell_1}(\\sigma)=\\sum_{i\\ne j}|\\sigma_{ij}|$。对两个互不相交的系统块 $X,Y$，定义 $C^c_{\\ell_1}(\\rho_{X|Y})=C_{\\ell_1}(\\rho_{XY})-C_{\\ell_1}(\\rho_X)-C_{\\ell_1}(\\rho_Y)$。\n\n是否对每个这样的纯态都有\n$$\nC^c_{\\ell_1}(\\rho_{A|BC})\\ge C^c_{\\ell_1}(\\rho_{AB})+C^c_{\\ell_1}(\\rho_{AC})?\n$$\n其中 $C^c_{\\ell_1}(\\rho_{AB})$ 与 $C^c_{\\ell_1}(\\rho_{AC})$ 分别按 $A|B$ 与 $A|C$ 二分计算。等价地，该猜想断言式 (33) 的差值恒为非负，即\n$$\n0\\le C_{\\ell_1}(\\rho_{ABC})+C_{\\ell_1}(\\rho_A)+C_{\\ell_1}(\\rho_B)+C_{\\ell_1}(\\rho_C)-\\bigl(C_{\\ell_1}(\\rho_{AB})+C_{\\ell_1}(\\rho_{AC})+C_{\\ell_1}(\\rho_{BC})\\bigr).\n$$",
+          "title": "Basso–Maziero 的 ℓ₁ 范数关联相干性单配性猜想",
+          "value": "该猜想询问，在任意三方纯态中，跨 $A|BC$ 的 $\\ell_1$ 范数关联相干性是否总能上界 $A$ 分别与 $B$、$C$ 的两项关联相干性之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Marcos L. W. Basso",
+          "Jonas Maziero"
+        ],
+        "locator": "Section III.A, p. 6, the conjecture in the paragraph following Eqs. (36)–(40), immediately before Eq. (41), ending with “holds for any tripartite pure quantum state.” The monogamy difference is Eq. (33), p. 5.",
+        "path": "README.md",
+        "prior_credit": "Basso and Maziero prove the inequality under the partial-trace equalities (22)–(24) in Theorem 3 together with Eq. (33). On p. 6 they establish it for several families of pure states and state the unrestricted pure-state conjecture.",
+        "revision": "a8c4ad827dd7a864e6a12b4c7a9610a1fd984223",
+        "sha256": "9dc82d74747b6411cd60f66f9f8d37c15dfc26a841c1d05adabbaf5a355a0a81"
+      },
+      "state": "preparing",
+      "target_digest": "21a6859bb93b18d4f07f74a92c752d5e78f663311bb060f0dd4689e033f19891"
+    }
+  }
 }
